@@ -1,0 +1,4 @@
+github_owner    = "<owner-username>"
+  github_owner_id = "<owner id>"
+  github_repo     = "<repo-name>"
+  github_repo_id  = "<repo id>"
