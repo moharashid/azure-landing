@@ -99,3 +99,14 @@ The test tag was removed after the test.
 | Action group Test button fails with "Free subscription not supported" | Not supported on the free subscription | Real alert emails will be checked on Day 17 |
 | No alert on emergency account sign-ins yet | Logging is set up later | Add on Day 17 |
 | Entra ID audit logs are kept for 7 days | Free licence | Export logs to Log Analytics on Day 7 |
+
+## Management group access (23 December 2026)
+
+| Group | Role | Scope |
+|---|---|---|
+| `grp-platform-admins` | Management Group Contributor | Tenant Root Group |
+| `grp-platform-admins` | Role Based Access Control Administrator | Tenant Root Group |
+
+- Granted once using elevate access, which was switched off immediately afterwards.
+- Known decision: these roles cover the whole tenant. In a client tenant, assign them on the intermediate root (`lz`) only.
+- The Windows Azure CLI was replaced with the Linux Azure CLI in WSL, because Windows line endings (`\r`) broke values used in commands.
