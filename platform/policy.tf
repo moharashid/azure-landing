@@ -2,6 +2,18 @@ data "azurerm_policy_definition" "not_allowed_resource_types" {
   display_name = "Not allowed resource types"
 }
 
+data "azurerm_policy_definition" "allowed_locations" {
+  display_name = "Allowed locations"
+}
+
+data "azurerm_policy_definition" "require_tags_on_rg" {
+  display_name = "Require a tag on resource groups"
+}
+
+data "azurerm_policy_definition" "storage_account_public_access_disabled" {
+  display_name = "Storage account public access should be disallowed"
+}
+
 locals {
   costly_resource_types = [
     "Microsoft.Network/azureFirewalls",
@@ -12,7 +24,13 @@ locals {
     "Microsoft.Network/ddosProtectionPlans",
     "Microsoft.Network/virtualHubs",
   ]
+
+  allowed_regions = [
+    "southafricanorth",
+    "swedencentral",
+  ]
 }
+
 
 resource "azurerm_management_group_policy_assignment" "deny_costly_types" {
   name                 = "deny-costly-types"
@@ -26,4 +44,44 @@ resource "azurerm_management_group_policy_assignment" "deny_costly_types" {
     listOfResourceTypesNotAllowed = { value = local.costly_resource_types }
     effect                        = { value = "Deny" }
   })
+}
+
+resource "azurerm_management_group_policy_assignment" "allowed_regions" {
+  name                 = "allowed-regions"
+  display_name         = "Allowed regions"
+  description          = "Restricts resource creation to allowed regions."
+  management_group_id  = azurerm_management_group.lz.id
+  policy_definition_id = data.azurerm_policy_definition.allowed_locations.id
+  enforce              = false
+
+  parameters = jsonencode({
+    listOfAllowedLocations = { value = local.allowed_regions }
+    effect                 = { value = "Deny" }
+  })
+}
+
+resource "azurerm_management_group_policy_assignment" "require_rg_environment_tag" {
+  name                 = "require-rg-env-tag"
+  display_name         = "Require environment tag on resource groups"
+  description          = "Every resource group must have an environment tag."
+  management_group_id  = azurerm_management_group.lz.id
+  policy_definition_id = data.azurerm_policy_definition.require_tags_on_rg.id
+  enforce              = false
+
+  parameters = jsonencode({
+    tagName = { value = "environment" }
+  })
+}
+
+resource "azurerm_management_group_policy_assignment" "storage_account_public_access_disabled" {
+  name                 = "deny-storage-public"
+  display_name         = "Storage account public access should be disallowed"
+  description          = "Disallows public access to storage accounts."
+  management_group_id  = azurerm_management_group.lz.id
+  policy_definition_id = data.azurerm_policy_definition.storage_account_public_access_disabled.id
+  enforce              = false
+  parameters = jsonencode({
+    effect = { value = "Deny" }
+  })
+
 }
