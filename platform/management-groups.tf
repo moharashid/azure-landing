@@ -93,3 +93,4 @@ resource "azurerm_role_assignment" "tf_apply_lz_policy_contributor" {
   principal_id         = data.azurerm_user_assigned_identity.tf_apply.principal_id
   principal_type       = "ServicePrincipal"
 }
+

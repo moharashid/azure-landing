@@ -52,7 +52,7 @@ resource "azurerm_management_group_policy_assignment" "allowed_regions" {
   description          = "Restricts resource creation to allowed regions."
   management_group_id  = azurerm_management_group.lz.id
   policy_definition_id = data.azurerm_policy_definition.allowed_locations.id
-  enforce              = false
+  enforce              = true
 
   parameters = jsonencode({
     listOfAllowedLocations = { value = local.allowed_regions }
@@ -79,7 +79,7 @@ resource "azurerm_management_group_policy_assignment" "storage_account_public_ac
   description          = "Disallows public access to storage accounts."
   management_group_id  = azurerm_management_group.lz.id
   policy_definition_id = data.azurerm_policy_definition.storage_account_public_access_disabled.id
-  enforce              = false
+  enforce              = true
   parameters = jsonencode({
     effect = { value = "Deny" }
   })
