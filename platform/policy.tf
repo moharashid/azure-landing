@@ -1,17 +1,21 @@
+# Built-in: "Not allowed resource types"
 data "azurerm_policy_definition" "not_allowed_resource_types" {
-  display_name = "Not allowed resource types"
+  name = "6c112d4e-5bc7-47ae-a041-ea2d9dccd749"
 }
 
+# Built-in: "Allowed locations"
 data "azurerm_policy_definition" "allowed_locations" {
-  display_name = "Allowed locations"
+  name = "e56962a6-4747-49cd-b67b-bf8b01975c4c"
 }
 
+# Built-in: "Require a tag on resource groups"
 data "azurerm_policy_definition" "require_tags_on_rg" {
-  display_name = "Require a tag on resource groups"
+  name = "96670d01-0a4d-4649-9c89-2d3abc0a5025"
 }
 
+# Built-in: "Storage account public access should be disallowed"
 data "azurerm_policy_definition" "storage_account_public_access_disabled" {
-  display_name = "Storage account public access should be disallowed"
+  name = "4fa4b6c0-31ca-4c0d-b10d-24b96f62a751"
 }
 
 locals {
@@ -52,7 +56,7 @@ resource "azurerm_management_group_policy_assignment" "allowed_regions" {
   description          = "Restricts resource creation to allowed regions."
   management_group_id  = azurerm_management_group.lz.id
   policy_definition_id = data.azurerm_policy_definition.allowed_locations.id
-  enforce              = false
+  enforce              = true
 
   parameters = jsonencode({
     listOfAllowedLocations = { value = local.allowed_regions }
@@ -79,7 +83,7 @@ resource "azurerm_management_group_policy_assignment" "storage_account_public_ac
   description          = "Disallows public access to storage accounts."
   management_group_id  = azurerm_management_group.lz.id
   policy_definition_id = data.azurerm_policy_definition.storage_account_public_access_disabled.id
-  enforce              = false
+  enforce              = true
   parameters = jsonencode({
     effect = { value = "Deny" }
   })
