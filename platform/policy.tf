@@ -18,6 +18,10 @@ data "azurerm_policy_definition" "storage_account_public_access_disabled" {
   name = "4fa4b6c0-31ca-4c0d-b10d-24b96f62a751"
 }
 
+data "azurerm_policy_definition" "allowed_rg_regions" {
+  name = "e765b5de-1225-4ba3-bd56-1ac6695af988"
+}
+
 locals {
   costly_resource_types = [
     "Microsoft.Network/azureFirewalls",
@@ -57,6 +61,20 @@ resource "azurerm_management_group_policy_assignment" "allowed_regions" {
   management_group_id  = azurerm_management_group.lz.id
   policy_definition_id = data.azurerm_policy_definition.allowed_locations.id
   enforce              = true
+
+  parameters = jsonencode({
+    listOfAllowedLocations = { value = local.allowed_regions }
+    effect                 = { value = "Deny" }
+  })
+}
+
+resource "azurerm_management_group_policy_assignment" "allowed_regions_for_rg" {
+  name                 = "allowed-rg-regions"
+  display_name         = "Allowed regions for resource groups"
+  description          = "Restricts resource group creation to allowed regions."
+  management_group_id  = azurerm_management_group.lz.id
+  policy_definition_id = data.azurerm_policy_definition.allowed_rg_regions.id
+  enforce              = false
 
   parameters = jsonencode({
     listOfAllowedLocations = { value = local.allowed_regions }
