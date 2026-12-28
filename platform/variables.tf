@@ -4,3 +4,10 @@ variable "connectivity_subscription_id" {
   sensitive   = true
 
 }
+
+variable "alert_email" {
+  description = "Email address to send alerts to."
+  type        = string
+  default     = "test@domain.com"
+  sensitive   = true
+}
