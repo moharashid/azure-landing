@@ -7,6 +7,7 @@ resource "azurerm_virtual_network" "team_a_nonprod" {
   location            = data.azurerm_resource_group.team_a_nonprod.location
   resource_group_name = data.azurerm_resource_group.team_a_nonprod.name
   address_space       = ["10.20.64.0/24"]
+  depends_on = [azurerm_network_watcher.san]
 
   tags = {
     environment = "nonprod"
