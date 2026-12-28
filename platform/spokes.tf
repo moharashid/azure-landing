@@ -16,10 +16,11 @@ resource "azurerm_virtual_network" "team_a_nonprod" {
 }
 
 resource "azurerm_subnet" "team_a_private_endpoints" {
-  name                 = "snet-private-endpoints"
-  resource_group_name  = data.azurerm_resource_group.team_a_nonprod.name
-  virtual_network_name = azurerm_virtual_network.team_a_nonprod.name
-  address_prefixes     = ["10.20.64.64/26"]
+  name                            = "snet-private-endpoints"
+  resource_group_name             = data.azurerm_resource_group.team_a_nonprod.name
+  virtual_network_name            = azurerm_virtual_network.team_a_nonprod.name
+  address_prefixes                = ["10.20.64.64/26"]
+  default_outbound_access_enabled = false
 }
 
 resource "azurerm_virtual_network_peering" "hub_to_team_a_nonprod" {
